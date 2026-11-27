@@ -48,11 +48,18 @@ def deliver(text: str) -> Path:
     raise SystemExit("no writable destination - " + "; ".join(problems))
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    args = list(argv) if argv is not None else []
     validate(JOKE)
+    if "--check" in args:
+        # Dry run for a human reviewer: show the line, write nothing.
+        print(f"{len(JOKE)} characters: {JOKE}")
+        return
     written = deliver(JOKE)
     print(f"Delivered a {len(JOKE)}-character laugh to {written}")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main(sys.argv[1:])
