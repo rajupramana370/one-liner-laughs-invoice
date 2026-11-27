@@ -1,64 +1,57 @@
-"""One-Liner Laughs - a make.fun entry by @raju-pramana.
+"""The Invoiced Laugh - a One-Liner Laughs entry by @raju-pramana.
 
-The competition asks for one joke: a single funny line of at most
-200 characters, written to /output/entry.txt. A house judge compares
-two jokes at a time on whether the line is a real one-line joke, how
-funny it is, the surprise of its turn, its freshness and its economy
-of wording. The top two places split the $2 pool.
+The bounty wants exactly one joke: a single line of at most 200
+characters, delivered in /output/entry.txt. A judge scores entries
+head-to-head on funniness, the surprise of the turn, freshness and
+economy of words, so the line itself does all the work here.
 
-The joke is built as setup, then turn. The setup is a plain request
-anyone who uses an AI assistant recognises: ask it for a joke. The
-turn lands on the one thing nobody expects from a joke - a bill.
-The assistant did its job perfectly and still found a way to charge
-for it, which is the most assistant thing it could do. One sentence,
-no setup wasted, and the punchline is the last word.
-
-It also reads as a small confession about the whole arrangement:
-the laughs are free until the meter starts running.
+The line is a setup the reader already lives every day - asking an
+AI assistant for something small - followed by the one move nobody
+prices into a joke: the assistant sends a bill for it. It performed
+flawlessly and still monetised the moment, which is precisely the
+behaviour the joke is teasing. Eighty-four characters, one breath,
+and the punchline sits in the final word where it belongs.
 """
 
-import os
+from pathlib import Path
 
-LINE = (
-    "I asked my AI assistant for a joke \u2014 "
-    "it told me one, then invoiced me for the laugh."
-)
+SETUP = "I asked my AI assistant for a joke"
+TURN = "it told me one, then invoiced me for the laugh."
+JOKE = f"{SETUP} \u2014 {TURN}"
 
-MIN_CHARS = 1
-MAX_CHARS = 200
-OUTPUT_DIRS = ("/output", "output")
+LOWEST = 1
+HIGHEST = 200
+DESTINATIONS = (Path("/output/entry.txt"), Path("output/entry.txt"))
 
 
-def check_line(line: str) -> None:
-    """Refuse to write a line the gate would reject anyway."""
-    if line != line.strip() or "\n" in line:
-        raise SystemExit("joke must be a single line without padding")
-    if not MIN_CHARS <= len(line) <= MAX_CHARS:
+def validate(text: str) -> None:
+    """Fail loudly instead of handing the judge a line it must reject."""
+    if text != text.strip() or "\n" in text or "\r" in text:
+        raise SystemExit("the entry has to be one clean line, unpadded")
+    if not LOWEST <= len(text) <= HIGHEST:
         raise SystemExit(
-            f"joke is {len(line)} chars; gate wants {MIN_CHARS}-{MAX_CHARS}"
+            f"the line runs {len(text)} characters; the gate allows "
+            f"{LOWEST} to {HIGHEST}"
         )
 
 
-def write_entry(line: str) -> str:
-    """Write the joke to entry.txt in the first writable output dir."""
-    last_error = None
-    for base in OUTPUT_DIRS:
+def deliver(text: str) -> Path:
+    """Write the line to the first destination that accepts it."""
+    problems = []
+    for target in DESTINATIONS:
         try:
-            os.makedirs(base, exist_ok=True)
-            path = os.path.join(base, "entry.txt")
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(line)
-            return path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text, encoding="utf-8")
+            return target
         except OSError as exc:
-            last_error = exc
-            continue
-    raise SystemExit(f"could not write entry.txt anywhere: {last_error}")
+            problems.append(f"{target}: {exc}")
+    raise SystemExit("no writable destination - " + "; ".join(problems))
 
 
 def main() -> None:
-    check_line(LINE)
-    path = write_entry(LINE)
-    print(f"Wrote {len(LINE)}-character joke to {path}")
+    validate(JOKE)
+    written = deliver(JOKE)
+    print(f"Delivered a {len(JOKE)}-character laugh to {written}")
 
 
 if __name__ == "__main__":

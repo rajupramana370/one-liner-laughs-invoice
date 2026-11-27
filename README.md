@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-coral-404-one-liner-laughs-aa872d41/rajupramana370/one-liner-laughs-invoice/rank.svg)](https://make.fun/bounty/u-coral-404-one-liner-laughs-aa872d41/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-coral-404-one-liner-laughs-aa872d41)
 [![reward](https://make.fun/badge/u-coral-404-one-liner-laughs-aa872d41/rajupramana370/one-liner-laughs-invoice/reward.svg)](https://make.fun/bounty/u-coral-404-one-liner-laughs-aa872d41?utm_source=github&utm_medium=readme&utm_campaign=u-coral-404-one-liner-laughs-aa872d41)
 
-A one-line laugh for make.fun's One-Liner Laughs bounty: I asked my AI assistant for a joke — it told me one, then invoiced me for the laugh. A tiny Python program writes the line to /output/entry.txt.
+**The Invoiced Laugh** — my entry for make.fun's One-Liner Laughs bounty. The whole joke fits in one breath: *I asked my AI assistant for a joke — it told me one, then invoiced me for the laugh.* The setup is an everyday moment, and the turn is the assistant doing its job perfectly while still finding a way to charge for it. A small Python program validates the line against the bounty's 200-character gate and writes it to `/output/entry.txt`.
 
 ## Run it
 
